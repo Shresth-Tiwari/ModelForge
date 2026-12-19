@@ -222,42 +222,45 @@ Only show algorithms compatible with the selected task.
 
 ## Suggested repository structure
 
-```text
-modelforge/
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── routes/
-│   │   │   ├── health.py
-│   │   │   ├── datasets.py
-│   │   │   └── experiments.py
-│   │   ├── schemas/
-│   │   │   ├── dataset.py
-│   │   │   └── experiment.py
-│   │   ├── services/
-│   │   │   ├── data_loader.py
-│   │   │   ├── validation.py
-│   │   │   ├── preprocessing.py
-│   │   │   ├── model_registry.py
-│   │   │   ├── trainer.py
-│   │   │   └── evaluator.py
-│   │   └── core/config.py
-│   ├── tests/
-│   ├── uploads/
-│   ├── models/
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   └── .env.example
+ModelForge/
+│
 ├── .gitignore
-└── README.md
-```
+├── README.md
+├── requirement.txt
+│
+└── backend/
+    │
+    ├── app/
+    │   ├── main.py
+    │   │
+    │   ├── api/
+    │   │   └── routes/
+    │   │       ├── health.py
+    │   │       ├── datasets.py
+    │   │       └── experiments.py
+    │   │
+    │   ├── core/
+    │   │   └── config.py
+    │   │   
+    │   ├── services/
+    │   │   ├── data_loader.py
+    │   │   ├── data_validator.py
+    │   │   ├── preprocessing.py
+    │   │   ├── model_registry.py
+    │   │   ├── trainer.py
+    │   │   └── evaluator.py
+    │   │
+    │   ├── schemas/
+    │   │   ├
+    │   │   └── experiment.py
+    │   │
+    │   └── utils/
+    │       |
+    │       └── file_handler.py
+    │
+    ├── uploads/
+    ├── saved_models/
+    └── outputs/
 
 Do not commit uploaded datasets, private data, model binaries, secrets, or virtual environments.
 
