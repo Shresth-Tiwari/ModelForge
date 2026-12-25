@@ -26,3 +26,6 @@ def upload_file(file:UploadFile=File(...)):
 @app.post("/model_selection")
 def selected_model(user_inputs:user_input):
     return{"message":user_inputs}
+
+
+    
