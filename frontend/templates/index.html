@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModelForge | Automated Machine Learning</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="container">
+
+        <h1>Model<span>Forge</span></h1>
+        <p class="subtitle">Build, train and compare machine learning models.</p>
+
+        <button id="addBtn" class="add-btn">+</button>
+        <p class="add-text">Create New Experiment</p>
+
+        <form id="datasetForm" style="display: none;">
+
+            <h2>Configure Experiment</h2>
+            <p class="form-subtitle">Upload your dataset and configure preprocessing.</p>
+
+            <label>Upload Dataset</label>
+            <input type="file" name="file" accept=".csv,.xlsx,.xls,.json" required>
+
+            <label>Model Type</label>
+            <select name="model_type" required>
+                <option value="classification">Classification</option>
+                <option value="regression">Regression</option>
+            </select>
+
+            <label>Target Column (0-based index)</label>
+            <input type="number" name="target_col" min="0" placeholder="e.g. 4" required>
+
+            <label>Encoding</label>
+            <select name="encoding">
+                <option value="onehot">One Hot Encoding</option>
+                <option value="label">Label Encoding</option>
+            </select>
+
+            <label>Scaling</label>
+            <select name="scaling">
+                <option value="standard">Standard Scaling</option>
+                <option value="minmax">MinMax Scaling</option>
+            </select>
+
+            <label>Columns to Skip (comma separated)</label>
+            <input type="text" name="columns_to_skip" placeholder="e.g. 0, 2, 5">
+
+            <button type="submit" class="submit-btn">
+                Start Experiment →
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="/static/scripts.js">
+    </script>
+
+</body>
+
+</html>
