@@ -10,6 +10,9 @@ openpyxl
 
 # Machine Learning
 scikit-learn
+lightgbm
+xgboost
+
 scipy
 
 # Data Visualization

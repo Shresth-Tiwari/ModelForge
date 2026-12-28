@@ -6,7 +6,8 @@ import pandas as pd
 
 from backend.app.schemas.allowed_dataset_formats import allowed_formats
 from backend.app.schemas.user_input_pydantic import user_input
-from backend.app.preprocessing.data_info import get_dataset_info,removing_colsandrows
+from backend.app.preprocessing.data_info import get_dataset_info
+from backend.app.preprocessing.training import traning
 
 app=FastAPI()
 Base_Dir=Path(__file__).parents[2]
@@ -39,7 +40,7 @@ def upload_file(file:UploadFile=File(...)):
 @app.post("/model_selection")
 def selected_model(user_inputs:user_input):
     data_info=get_dataset_info()
-    print (data_info)
+    #print (data_info)
 
     if user_inputs.target_col>=data_info['columns']:
         raise HTTPException(status_code=400,detail="Invalid target column")
@@ -48,7 +49,8 @@ def selected_model(user_inputs:user_input):
     #     raise HTTPException(status_code=400,detail="Invalid columns to skip")
 
 
-    print(removing_colsandrows(dict(user_inputs)))
+    #print(preprocessor(dict(user_inputs)))
+    traning(dict(user_inputs))
 
     return{"message":user_inputs}
 
