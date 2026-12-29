@@ -15,16 +15,8 @@ dependencies = [
     "scikit-learn",
     "lightgbm",
     "xgboost",
-    "scipy",
-
-    "matplotlib",
-    "seaborn",
 
     "pydantic",
-    "pydantic-settings",
-    "python-dotenv",
-
-    "httpx",
 ]
 
 [tool.vercel]
