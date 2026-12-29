@@ -9,12 +9,11 @@ __pycache__/
 # Environment variables
 .env
 
-# Uploaded datasets
-backend/uploads/*
-backend/models/*
+# Uploaded datasets & experiment state
+backend/storage/uploads/*
 
 # Trained models
-backend/models/*
+backend/app/models/*
 
 # Frontend
 frontend/node_modules/

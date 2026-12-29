@@ -7,12 +7,12 @@ python-multipart
 pandas
 numpy
 openpyxl
+xlrd
 
 # Machine Learning
 scikit-learn
 lightgbm
 xgboost
-
 scipy
 
 # Data Visualization
