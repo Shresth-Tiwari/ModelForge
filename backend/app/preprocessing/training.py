@@ -24,6 +24,7 @@ from sklearn.pipeline import Pipeline
 from xgboost import XGBRegressor
 from lightgbm import LGBMRegressor
 
+from sklearn.metrics import accuracy_score,mean_squared_error,r2_score
 import pickle
 
 
@@ -35,13 +36,13 @@ from backend.app.preprocessing.data_info import preprocessors
 
 def traning(x):
     z=preprocessors(x)
-    print("traning will start from here",z)
+    #print("traning will start from here",z)
 
     lbe=LabelEncoder()
-    if z['target'].dtype!="int64" or z['target'].dtype=="float64":
+    if z['target'].dtype!="int64" or z['target'].dtype!="float64":
         z['target']=lbe.fit_transform(z['target'])
-    print(z['target'])        
-    print(z['target'].dtype)
+    #print(z['target'])        
+    #print(z['target'].dtype)
 
     x_train,x_test,y_train,y_test=train_test_split(z['features'],z['target'],test_size=0.2,random_state=42)   #take user input here
     preprocessor = ColumnTransformer(
@@ -61,7 +62,7 @@ def traning(x):
     "knn": KNeighborsRegressor(),
     "svm": SVR(),
     "xgboost": XGBRegressor(random_state=42),
-    "lightgbm": LGBMRegressor(random_state=42)
+    "lightgbm": LGBMRegressor(random_state=42,verbosity=-1)
 }
     
     
@@ -79,18 +80,45 @@ def traning(x):
     "sgd": SGDClassifier(random_state=42)
 }
     if z['model_type']=='regression':
+        res={}
         for i in REGRESSION_MODELS:
             pipeline=Pipeline(steps=[
                 ("preprocessor",preprocessor),
                 ("model",REGRESSION_MODELS[i])]
                 )
+            
+            
             pipeline.fit(x_train,y_train)
-            model_path=f"/backend/app/preprocessing/MODELS/{z[i]}.pkl"
+            y_pred = pipeline.predict(x_test)
+            res[i]={"r2": r2_score(y_test, y_pred),
+                "mse": mean_squared_error(y_test, y_pred),
+            }
+            model_path=f"backend/app/models/regression_models/{i}.pkl"
             with open(model_path ,"wb") as f:
                 pickle.dump(pipeline,f)
-    
-    print("done")
+        return res
             
+    else:
+        res={}
+        for i in classification_models:
+            pipeline=Pipeline(steps=[
+                ("preprocessor",preprocessor),
+                ("model",classification_models[i])]
+                )
+            
+            
+            pipeline.fit(x_train,y_train)
+            y_pred = pipeline.predict(x_test)
+            print({
+                "model": i,
+                "Accuracy":accuracy_score(y_test,y_pred)
+            })
+            model_path=f"backend/app/models/classification_models/{i}.pkl"
+            with open(model_path ,"wb") as f:
+                pickle.dump(pipeline,f)
+            res[i]="accuracy_score(y_test,y_pred)"     
+    
+    #print("done")
 
 
 

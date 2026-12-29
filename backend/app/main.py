@@ -1,8 +1,9 @@
 from fastapi import FastAPI, UploadFile,File, HTTPException,staticfiles,Request
-from fastapi.responses import HTMLResponse,FileResponse
+from fastapi.responses import HTMLResponse,FileResponse,JSONResponse
 from pydantic import Field
 from pathlib import Path
 import pandas as pd
+import json
 
 from backend.app.schemas.allowed_dataset_formats import allowed_formats
 from backend.app.schemas.user_input_pydantic import user_input
@@ -50,9 +51,19 @@ def selected_model(user_inputs:user_input):
 
 
     #print(preprocessor(dict(user_inputs)))
-    traning(dict(user_inputs))
+    return {"message":"Model selected successfully!"}
 
-    return{"message":user_inputs}
+@app.get("/accuracies")
+def get_accuracies():
+    a=traning(dict(user_inputs))
+    return JSONResponse(content=a,status_code=200)
 
- 
+    
+
+@app.get("/download/{model}")
+def download(model:str):
+    file_path=Base_Dir/"backend"/"app"/"models"/"{model}.pkl"
+    if not file_path.exists():
+        raise HTTPException(status_code=404,detail="Model not found")
+    return FileResponse(file_path,media_type="application/octet-stream")
     

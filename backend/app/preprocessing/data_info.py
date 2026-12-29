@@ -24,22 +24,21 @@ def preprocessors(x):
     
     
     target_col=df[x["target_col"]]
-    if target_col.dtype=="object": 
+    if target_col.dtype=="object" or target_col.dtype=='str': 
         en=LabelEncoder()
         target_col=en.fit_transform(target_col)
 
 
     features=df.drop(columns=[x["target_col"]])
-    # Reset column labels to 0..n-1 so ColumnTransformer positional indexing matches
-    features.columns = range(len(features.columns))
+    features.columns = features.columns.astype(str)
 
     num_features=[]
     cata_features=[]
     for col in features.columns:
         if features[col].dtype=="int64" or features[col].dtype=="float64":
-            num_features.append(col)
+            num_features.append(str(col))
         else:
-            cata_features.append(col)
+            cata_features.append(str(col))
     if x['encoding']=="onehot":
         en=OneHotEncoder()
     else:
