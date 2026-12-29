@@ -1,2 +1,31 @@
+[project]
+name = "modelforge"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+
+    "pandas",
+    "numpy",
+    "openpyxl",
+    "xlrd",
+
+    "scikit-learn",
+    "lightgbm",
+    "xgboost",
+    "scipy",
+
+    "matplotlib",
+    "seaborn",
+
+    "pydantic",
+    "pydantic-settings",
+    "python-dotenv",
+
+    "httpx",
+]
+
 [tool.vercel]
 entrypoint = "backend.app.main:app"
