@@ -11,6 +11,7 @@ __pycache__/
 
 # Uploaded datasets
 backend/uploads/*
+backend/models/*
 
 # Trained models
 backend/models/*
